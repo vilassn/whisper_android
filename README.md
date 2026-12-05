@@ -1,171 +1,88 @@
-# Offline Speech Recognition with Whisper & TFLite
+<p align="center">
+  <img src="https://wavebasics.com/images/whisper-speech-icon-large.svg" alt="Whisper Android" width="96" height="96">
+</p>
 
-This repository offers two Android apps leveraging the OpenAI Whisper speech-to-text model. One app uses the TensorFlow Lite Java API for easy Java integration, while the other employs the TensorFlow Lite Native API for enhanced performance. It also includes a Python script for model generation and pre-built APKs for straightforward deployment.
+<h1 align="center">Whisper Android</h1>
 
-## Try WhisperNote on Google Play
+<p align="center">
+  <strong>Offline speech-to-text on Android with OpenAI Whisper + TensorFlow Lite</strong><br>
+  Privacy-first · On-device · Java &amp; Native samples
+</p>
 
-**[WhisperNote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)** — offline AI voice notes & Whisper speech-to-text on Android (audio stays on device).
+<p align="center">
+  <a href="https://wavebasics.com/products/whisper-android"><img src="https://img.shields.io/badge/Website-wavebasics.com-0f766e?style=for-the-badge" alt="Website"></a>
+  <a href="https://github.com/vilassn/whisper_android"><img src="https://img.shields.io/github/stars/vilassn/whisper_android?style=for-the-badge" alt="GitHub stars"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.wavebasics.whispernote"><img src="https://img.shields.io/badge/WhisperNote-Google%20Play-3DDC84?style=for-the-badge&logo=googleplay&logoColor=white" alt="WhisperNote on Google Play"></a>
+</p>
 
-[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)
+---
 
-## 📂 Folder Structure
+## Why this repo
 
-- **whisper_java**:  
-  An Android app using the TensorFlow Lite Java API for model inference with Whisper, ideal for Java developers integrating TensorFlow Lite.
+Run **Whisper-class ASR on the phone** without sending audio to a server for transcription. This project ships:
 
-- **whisper_native**:  
-  An Android app utilizing the TensorFlow Lite Native API for model inference, offering optimized performance for developers preferring native code.
+| Path | What you get |
+|------|----------------|
+| **`whisper_java`** | TFLite **Java** sample — easiest way to integrate |
+| **`whisper_native`** | TFLite **Native** sample — higher performance |
+| **`models_and_scripts`** | Python conversion + generated TFLite models |
+| **Recorder + Whisper APIs** | Record or feed WAV → get transcript callbacks |
 
-- **models_and_scripts**:  
-  Contains a Python script to convert Whisper models into TensorFlow Lite format and includes pre-generated TFLite models.
-  - `generate_model.py`: Script for generating TFLite models.
-  - `generated_model`: Directory with optimized TFLite models.
+> Audio format for files: **16 kHz, mono, 16-bit WAV**.
 
-- **demo_and_apk**:  
-  Contains pre-built APKs for direct Android installation.
+## Product app on Play
 
-## 🚀 How to Use
+**[WhisperNote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)** is the full notes experience (import, edit, translate, summarize, Drive backup, voice keyboard).  
+This repository remains the **open-source TFLite reference**.
 
-- **Running the Whisper Java App**
-  1. Navigate to the `whisper_java` folder.
-  2. Open the project in Android Studio.
-  3. Build and run on an Android device or emulator.
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.wavebasics.whispernote">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get WhisperNote on Google Play" height="64">
+  </a>
+</p>
 
-- **Running the Whisper Native App**
-  - Follow similar steps as above for the `whisper_native` app.
+## Quick start
 
-## Whisper ASR Integration Guide
-This guide explains how to integrate Whisper and Recorder class in Android apps for audio recording and speech recognition.
+### Java app
+1. Open `whisper_java` in Android Studio  
+2. Build & run on a device or emulator  
 
-Here are separate code snippets for using `Whisper` and `Recorder`:
+### Native app
+1. Open `whisper_native` in Android Studio  
+2. Build & run  
 
-### Whisper (Speech Recognition)
+### Generate models
+See `models_and_scripts/` — `generate_model.py` and the `generated_model` folder.
 
-**Initialization and Configuration:**
+## Integrate Whisper (Java sketch)
+
 ```java
-// Initialize Whisper
-Whisper mWhisper = new Whisper(this); // Create Whisper instance
-
-// Load model and vocabulary for Whisper
-String modelPath = "path/to/whisper-tiny.tflite"; // Provide model file path
-String vocabPath = "path/to/filters_vocab_multilingual.bin"; // Provide vocabulary file path
-mWhisper.loadModel(modelPath, vocabPath, true); // Load model and set multilingual mode
-
-// Set a listener for Whisper to handle updates and results
-mWhisper.setListener(new IWhisperListener() {
-    @Override
-    public void onUpdateReceived(String message) {
-        // Handle Whisper status updates
-    }
-
-    @Override
-    public void onResultReceived(String result) {
-        // Handle transcribed results
-    }
-});
-```
-
-**Transcription:**
-```java
-// Set the audio file path for transcription. Audio format should be in 16K, mono, 16bits
-String waveFilePath = "path/to/your_audio_file.wav"; // Provide audio file path
-mWhisper.setFilePath(waveFilePath); // Set audio file path
-
-// Start transcription
-mWhisper.setAction(Whisper.ACTION_TRANSCRIBE); // Set action to transcription
-mWhisper.start(); // Start transcription
-
-// Perform other operations
-// Add your additional code here
-
-// Stop transcription
-mWhisper.stop(); // Stop transcription
-```
-
-### Recorder (Audio Recording)
-
-**Initialization and Configuration:**
-```java
-// Initialize Recorder
-Recorder mRecorder = new Recorder(this); // Create Recorder instance
-
-// Set a listener for Recorder to handle updates and audio data
-mRecorder.setListener(new IRecorderListener() {
-    @Override
-    public void onUpdateReceived(String message) {
-        // Handle Recorder status updates
-    }
-
-    @Override
-    public void onDataReceived(float[] samples) {
-        // Handle audio data received during recording
-        // You can forward this data to Whisper for live recognition using writeBuffer()
-        // mWhisper.writeBuffer(samples);
+Whisper whisper = new Whisper(this);
+whisper.loadModel(modelPath, vocabPath, true); // multilingual
+whisper.setListener(new IWhisperListener() {
+    @Override public void onUpdateReceived(String message) { }
+    @Override public void onResultReceived(String result) {
+        // transcript text
     }
 });
+whisper.setFilePath(waveFilePath); // 16k mono 16-bit WAV
+whisper.setAction(Whisper.ACTION_TRANSCRIBE);
+whisper.start();
 ```
 
-**Recording:**
-```java
-// Check and request recording permissions
-checkRecordPermission(); // Check and request recording permissions
+Recorder follows the same listener pattern for live capture — see the sample apps.
 
-// Set the audio file path for recording. It record audio in 16K, mono, 16bits format
-String waveFilePath = "path/to/your_audio_file.wav"; // Provide audio file path
-mRecorder.setFilePath(waveFilePath); // Set audio file path
+## Links
 
-// Start recording
-mRecorder.start(); // Start recording
+- **Landing page:** [wavebasics.com/products/whisper-android](https://wavebasics.com/products/whisper-android)  
+- **WhisperNote (Play):** [com.wavebasics.whispernote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)  
+- **Support:** support@wavebasics.com  
 
-// Perform other operations
-// Add your additional code here
+## Support the project
 
-// Stop recording
-mRecorder.stop(); // Stop recording
-```
-
-Please adapt these code snippets to your specific use case, provide the correct file paths, and handle exceptions appropriately in your application.
-
-**Note**: Ensure that you have the necessary permissions, error handling, and file path management in your application when using the `Recorder` class.
-
-
-## Demo Video
-[![Video](https://img.youtube.com/vi/w9pohi9NQrg/0.jpg)](https://www.youtube.com/watch?v=w9pohi9NQrg)
-
-## Live Transcription
-[![Video](https://img.youtube.com/vi/qUg6_v7b9Io/0.jpg)](https://www.youtube.com/watch?v=qUg6_v7b9Io)
-
-## Important Note
-
-Whisper ASR is a powerful tool for transcribing speech into text. However, keep in mind that handling audio data and transcriptions may require careful synchronization and error handling in your Android application to ensure a smooth user experience.
-
-
-Enjoy using the Whisper ASR Android app to enhance your speech recognition capabilities!
-
-## 💖 Support This Project
-Maintaining this project requires time and effort. If you find it useful and would like to support its development, you can contribute via PayPal:
-
-🔹 PayPal Direct Link: [https://www.paypal.com/vilassn](https://www.paypal.me/vilassn)
-
-For any inquiries or business-related discussions, feel free to reach out:
-📧 Email: vilassninawe@gmail.com
-
-Thank you for your support! 🚀
+If this helps your app, a ⭐ on GitHub is appreciated.  
+PayPal: [paypal.com/vilassn](https://www.paypal.com/vilassn)
 
 ## Acknowledgements
 
-This project uses the following open-source implementation:
-
-- Niranjan Yadla (2022)  
-  *Whisper TFLite: OpenAI Whisper Model Port for Edge Devices*  
-  https://github.com/nyadla-sys/whisper.tflite
-
-```bibtex
-@misc{nyadla-sys,
-  author = {Niranjan Yadla},
-  title = {{Whisper TFLite: OpenAI Whisper Model Port for Edge Devices}},
-  year = 2022,
-  howpublished = {GitHub Repository},
-  url = {https://github.com/nyadla-sys/whisper.tflite},
-  note = {Original TFLite implementation of OpenAI Whisper for on-device automatic speech recognition}
-}
+Built on the OpenAI Whisper family of models and TensorFlow Lite. See upstream Whisper licensing for model weights.

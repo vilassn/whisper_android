@@ -86,3 +86,20 @@ PayPal: [paypal.com/vilassn](https://www.paypal.com/vilassn)
 ## Acknowledgements
 
 Built on the OpenAI Whisper family of models and TensorFlow Lite. See upstream Whisper licensing for model weights.
+
+This project uses the following open-source implementation:
+
+- Niranjan Yadla (2022)  
+  *Whisper TFLite: OpenAI Whisper Model Port for Edge Devices*  
+  https://github.com/nyadla-sys/whisper.tflite
+
+```bibtex
+@misc{nyadla-sys,
+  author = {Niranjan Yadla},
+  title = {{Whisper TFLite: OpenAI Whisper Model Port for Edge Devices}},
+  year = 2022,
+  howpublished = {GitHub Repository},
+  url = {https://github.com/nyadla-sys/whisper.tflite},
+  note = {Original TFLite implementation of OpenAI Whisper for on-device automatic speech recognition}
+}
+```

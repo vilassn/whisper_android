@@ -1,5 +1,7 @@
+<!-- Copy this file over https://github.com/vilassn/whisper_android/blob/master/README.md -->
+
 <p align="center">
-  <img src="https://wavebasics.com/images/whisper-speech-icon-large.svg" alt="Whisper Android" width="96" height="96">
+  <img src="https://www.wavebasics.com/images/whispernote/icon-512.png" alt="WhisperNote" width="96" height="96">
 </p>
 
 <h1 align="center">Whisper Android</h1>
@@ -10,16 +12,43 @@
 </p>
 
 <p align="center">
-  <a href="https://wavebasics.com/products/whisper-android"><img src="https://img.shields.io/badge/Website-wavebasics.com-0f766e?style=for-the-badge" alt="Website"></a>
+  <a href="https://www.wavebasics.com/products/whispernote.html"><img src="https://img.shields.io/badge/Website-WhisperNote-0f766e?style=for-the-badge" alt="WhisperNote website"></a>
   <a href="https://github.com/vilassn/whisper_android"><img src="https://img.shields.io/github/stars/vilassn/whisper_android?style=for-the-badge" alt="GitHub stars"></a>
   <a href="https://play.google.com/store/apps/details?id=com.wavebasics.whispernote"><img src="https://img.shields.io/badge/WhisperNote-Google%20Play-3DDC84?style=for-the-badge&logo=googleplay&logoColor=white" alt="WhisperNote on Google Play"></a>
 </p>
 
 ---
 
+## WhisperNote on Google Play
+
+**[WhisperNote: AI Voice Notes](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)** is the full consumer app built on this stack (formerly marketed as Whisper Android on WaveBasics).
+
+- Offline Whisper / Google speech-to-text  
+- WhatsApp & file audio → text  
+- Summarize, translate, SRT-style subtitles  
+- Voice typing keyboard · optional Google Drive backup  
+
+<p align="center">
+  <a href="https://www.wavebasics.com/products/whispernote.html"><img src="https://www.wavebasics.com/images/whispernote/00-all-in-one.png" alt="WhisperNote AI voice notes" width="180"></a>
+  &nbsp;
+  <a href="https://www.wavebasics.com/products/whispernote.html"><img src="https://www.wavebasics.com/images/whispernote/01-accurate-transcription.png" alt="Offline Whisper transcription" width="180"></a>
+  &nbsp;
+  <a href="https://www.wavebasics.com/products/whispernote.html"><img src="https://www.wavebasics.com/images/whispernote/04-import-audio.png" alt="WhatsApp audio to text" width="180"></a>
+</p>
+
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=com.wavebasics.whispernote">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get WhisperNote on Google Play" height="64">
+  </a>
+</p>
+
+Product page: [wavebasics.com/products/whispernote.html](https://www.wavebasics.com/products/whispernote.html)
+
+---
+
 ## Why this repo
 
-Run **Whisper-class ASR on the phone** without sending audio to a server for transcription. This project ships:
+This repository is the **open-source TFLite reference** — not the full WhisperNote app. Use it to run **Whisper-class ASR on the phone** without sending audio to a server for transcription.
 
 | Path | What you get |
 |------|----------------|
@@ -29,17 +58,6 @@ Run **Whisper-class ASR on the phone** without sending audio to a server for tra
 | **Recorder + Whisper APIs** | Record or feed WAV → get transcript callbacks |
 
 > Audio format for files: **16 kHz, mono, 16-bit WAV**.
-
-## Product app on Play
-
-**[WhisperNote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)** is the full notes experience (import, edit, translate, summarize, Drive backup, voice keyboard).  
-This repository remains the **open-source TFLite reference**.
-
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.wavebasics.whispernote">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get WhisperNote on Google Play" height="64">
-  </a>
-</p>
 
 ## Quick start
 
@@ -74,8 +92,8 @@ Recorder follows the same listener pattern for live capture — see the sample a
 
 ## Links
 
-- **Landing page:** [wavebasics.com/products/whisper-android](https://wavebasics.com/products/whisper-android)  
-- **WhisperNote (Play):** [com.wavebasics.whispernote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)  
+- **WhisperNote product page:** [wavebasics.com/products/whispernote.html](https://www.wavebasics.com/products/whispernote.html)  
+- **WhisperNote on Google Play:** [com.wavebasics.whispernote](https://play.google.com/store/apps/details?id=com.wavebasics.whispernote)  
 - **Support:** support@wavebasics.com  
 
 ## Support the project
